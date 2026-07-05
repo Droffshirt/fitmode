@@ -198,8 +198,8 @@ export default function WorkoutSessionPage() {
         newExerciseId
       });
 
-      if (response?.data?.success) {
-        const updatedEx = response.data.data.updatedExercise;
+      if (response?.success) {
+        const updatedEx = response.data.updatedExercise;
         
         // Show feedback message based on movement pattern similarity
         const activePattern = activeWE.exercise.movementPattern;
@@ -242,8 +242,8 @@ export default function WorkoutSessionPage() {
       const response = await api.post<{ success: boolean; data: { updatedCount: number } }>('/workouts/repeat-last-week', {
         workoutDayId: day.id
       });
-      if (response?.data?.success) {
-        const count = response.data.data.updatedCount;
+      if (response?.success) {
+        const count = response.data.updatedCount;
         showCoachAlert(`Restored ${count} exercises from last week! Keeping your progression line consistent. 📈`);
         setSwapOpen(false);
         
